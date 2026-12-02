@@ -441,6 +441,7 @@
     - name: Zap and destroy osds by osd ids
       ceph_volume:
         osd_id: "{{ item | int }}"
+        container_extra_mounts: "{{ ceph_volume_extra_container_mounts | default([]) | map('split', ':') | list }}"
         action: "zap"
       environment:
         CEPH_VOLUME_DEBUG: "{{ ceph_volume_debug }}"
@@ -542,6 +543,7 @@
         db_vg: "{{ item.db_vg | default(omit) }}"
         wal: "{{ item.wal | default(omit) }}"
         wal_vg: "{{ item.wal_vg | default(omit) }}"
+        container_extra_mounts: "{{ ceph_volume_extra_container_mounts | default([]) | map('split', ':') | list }}"
         action: "zap"
       environment:
         CEPH_VOLUME_DEBUG: "{{ ceph_volume_debug }}"
@@ -555,6 +557,7 @@
     - name: Zap and destroy osds created by ceph-volume with devices
       ceph_volume:
         data: "{{ item }}"
+        container_extra_mounts: "{{ ceph_volume_extra_container_mounts | default([]) | map('split', ':') | list }}"
         action: "zap"
       environment:
         CEPH_VOLUME_DEBUG: "{{ ceph_volume_debug }}"

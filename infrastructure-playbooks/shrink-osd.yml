@@ -108,6 +108,7 @@
     - name: Get ceph-volume lvm list data
       ceph_volume:
         cluster: "{{ cluster }}"
+        container_extra_mounts: "{{ hostvars[item]['ceph_volume_extra_container_mounts'] | default(ceph_volume_extra_container_mounts | default([])) | map('split', ':') | list }}"
         action: list
       environment:
         CEPH_CONTAINER_IMAGE: "{{ ceph_docker_registry + '/' + ceph_docker_image + ':' + ceph_docker_image_tag if containerized_deployment | bool else '' }}"
@@ -325,6 +326,7 @@
     - name: Use ceph-volume lvm zap to destroy all partitions
       ceph_volume:
         cluster: "{{ cluster }}"
+        container_extra_mounts: "{{ hostvars[item.0]['ceph_volume_extra_container_mounts'] | default(ceph_volume_extra_container_mounts | default([])) | map('split', ':') | list }}"
         action: zap
         destroy: true
         data: "{{ ceph_osd_data_json[item.2]['pkname_data'] if item.3 == 'data' else ceph_osd_data_json[item.2][item.3]['path'] }}"
@@ -343,6 +345,7 @@
 
     - name: Zap osd devices
       ceph_volume:
+        container_extra_mounts: "{{ hostvars[item.0]['ceph_volume_extra_container_mounts'] | default(ceph_volume_extra_container_mounts | default([])) | map('split', ':') | list }}"
         action: "zap"
         osd_fsid: "{{ item.1 }}"
       environment:
