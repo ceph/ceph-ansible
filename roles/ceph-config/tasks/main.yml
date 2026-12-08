@@ -30,6 +30,7 @@
         - name: Look up for ceph-volume rejected devices
           ceph_volume:
             cluster: "{{ cluster }}"
+            container_extra_mounts: "{{ ceph_volume_extra_container_mounts | default([]) | map('split', ':') | list }}"
             action: "inventory"
           register: rejected_devices
           environment:
@@ -55,6 +56,7 @@
             batch_devices: "{{ _devices }}"
             osds_per_device: "{{ osds_per_device | default(1) | int }}"
             block_db_size: "{{ block_db_size }}"
+            container_extra_mounts: "{{ ceph_volume_extra_container_mounts | default([]) | map('split', ':') | list }}"
             report: true
             action: "batch"
           register: lvm_batch_report
@@ -81,6 +83,7 @@
 
     - name: Run 'ceph-volume lvm list' to see how many osds have already been created
       ceph_volume:
+        container_extra_mounts: "{{ ceph_volume_extra_container_mounts | default([]) | map('split', ':') | list }}"
         action: "list"
       register: lvm_list
       environment:
