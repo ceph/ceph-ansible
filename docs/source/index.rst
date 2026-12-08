@@ -24,7 +24,7 @@ You can install directly from the source on GitHub by following these steps:
 
      $ git clone https://github.com/ceph/ceph-ansible
 
-- Next, you must decide which branch of ``ceph-ansible`` you wish to use (for example: ``stable-9.0``).
+- Next, you must decide which branch of ``ceph-ansible`` you wish to use (for example: ``stable-10.0``).
   There are stable branches to choose from or you could use the main branch:
 
   .. code-block:: console
@@ -111,9 +111,11 @@ The ``main`` branch should be considered experimental and used with caution.
 
 - ``stable-9.0`` Supports Ceph version ``squid``. This branch requires Ansible version ``2.15``, ``2.16``, ``2.17``, ``2.18`` or ``2.19``.
 
+- ``stable-10.0`` Supports Ceph versions ``squid``, ``tentacle``, ``umbrella``. This branch requires Ansible version ``2.16``, ``2.17``, ``2.18``, ``2.19``, ``2.20`` or ``2.21``.
+
 - ``main`` Supports the main (devel) branch of Ceph. This branch requires Ansible version ``2.16``, ``2.17``, ``2.18``, ``2.19``, ``2.20`` or ``2.21``.
 
-.. NOTE:: ``stable-3.0`` to ``stable-7.0`` branches of ceph-ansible are deprecated and no longer maintained.
+.. NOTE:: ``stable-3.0`` to ``stable-8.0`` branches of ceph-ansible are deprecated and no longer maintained.
 
 Support Matrix
 ==============
@@ -123,45 +125,29 @@ Support Matrix
 Operating System and Ceph Release Support
 -----------------------------------------
 
-ceph-ansible supports the following operating system distributions and Ceph releases when using the **community** repository (``ceph_repository: community``):
+ceph-ansible supports the following operating system distributions, upstream
+**community** repository releases (``ceph_repository: community``), and
+alternative installation origins / containerized deployments:
 
-.. list-table:: Ceph Community Repository Support Matrix
-   :widths: 35 15 35
-   :header-rows: 1
+.. table::
 
-   * - Distribution
-     - Version
-     - Supported Ceph Releases
-   * - RHEL / CentOS Stream / Rocky Linux / AlmaLinux
-     - 9
-     - ``reef``, ``squid``
-   * - RHEL / CentOS Stream / Rocky Linux / AlmaLinux
-     - 10
-     - ``tentacle``, ``umbrella``
-   * - Ubuntu
-     - 22.04 LTS
-     - ``reef``, ``squid``, ``tentacle``, ``umbrella``
-   * - Ubuntu
-     - 24.04 LTS
-     - ``tentacle``, ``umbrella``
-   * - Ubuntu
-     - 26.04 LTS
-     - ``umbrella``
-   * - Debian
-     - 12
-     - ``reef``, ``squid``, ``tentacle``, ``umbrella``
-   * - Debian
-     - 13
-     - ``umbrella``
-
-Minimum Supported Operating System Versions
--------------------------------------------
-
-ceph-ansible requires the following minimum distribution versions:
-
-- **Red Hat Enterprise Linux / derivatives**: 9 or higher.
-- **Ubuntu**: 22.04 LTS (Jammy) or higher.
-- **Debian**: 12 (Bookworm) or higher.
+   +------------------------+----------------------+--------------------------------------------------+------------+---------+---------+------------+------------+
+   | Distribution           | Version              | ``community``                                    | ``distro`` | ``uca`` | ``dev`` | ``custom`` | Containers |
+   +========================+======================+==================================================+============+=========+=========+============+============+
+   | RHEL / CentOS Stream / | 9                    | ``reef``, ``squid``                              | —          | —       | ✓       | ✓          | ✓          |
+   | Rocky / Alma           +----------------------+--------------------------------------------------+------------+---------+---------+------------+------------+
+   |                        | 10                   | ``tentacle``, ``umbrella``                       | —          | —       | ✓       | ✓          | ✓          |
+   +------------------------+----------------------+--------------------------------------------------+------------+---------+---------+------------+------------+
+   | Ubuntu                 | 22.04 LTS (Jammy)    | ``reef``, ``squid``, ``tentacle``, ``umbrella``  | ✓          | ✓       | ✓       | ✓          | ✓          |
+   |                        +----------------------+--------------------------------------------------+------------+---------+---------+------------+------------+
+   |                        | 24.04 LTS (Noble)    | ``tentacle``, ``umbrella``                       | ✓          | ✓       | ✓       | ✓          | ✓          |
+   |                        +----------------------+--------------------------------------------------+------------+---------+---------+------------+------------+
+   |                        | 26.04 LTS (Resolute) | —                                                | ✓          | ✓       | ✓       | ✓          | ✓          |
+   +------------------------+----------------------+--------------------------------------------------+------------+---------+---------+------------+------------+
+   | Debian                 | 12 (Bookworm)        | ``reef``, ``squid``, ``tentacle``, ``umbrella``  | ✓          | —       | ✓       | ✓          | ✓          |
+   |                        +----------------------+--------------------------------------------------+------------+---------+---------+------------+------------+
+   |                        | 13 (Trixie)          | ``umbrella``                                     | ✓          | —       | —       | ✓          | ✓          |
+   +------------------------+----------------------+--------------------------------------------------+------------+---------+---------+------------+------------+
 
 Installation Origins and Repository Types
 -----------------------------------------
