@@ -242,12 +242,12 @@ def run_module():
 
     elif state == "absent":
         rc, cmd, out, err = exec_command(module, delete_profile(name, cluster, container_image=container_image))  # noqa: E501
-        if not err:
-            out = 'Profile {} removed.'.format(name)
-            changed = True
-        else:
-            rc = 0
-            out = "Skipping, the profile {} doesn't exist".format(name)
+        if rc == 0:
+            if not err:
+                out = 'Profile {} removed.'.format(name)
+                changed = True
+            else:
+                out = "Skipping, the profile {} doesn't exist".format(name)
 
     exit_module(module=module, out=out, rc=rc, cmd=cmd, err=err, startd=startd, changed=changed, diff=diff)  # noqa: E501
 

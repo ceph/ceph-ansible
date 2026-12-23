@@ -223,6 +223,30 @@ class TestCephEcProfile(object):
         assert result['stderr'] == 'erasure-code-profile foo does not exist'
         assert result['rc'] == 0
 
+    @patch('ansible.module_utils.basic.AnsibleModule.fail_json')
+    @patch('ansible.module_utils.basic.AnsibleModule.exit_json')
+    @patch('ceph_ec_profile.exec_command')
+    def test_state_absent_on_profile_in_use(self, m_exec_command, m_exit_json, m_fail_json):
+        ca_test_common.set_module_args({"state": "absent",
+                                        "name": "foo"
+                                        })
+        m_exit_json.side_effect = ca_test_common.exit_json
+        m_fail_json.side_effect = ca_test_common.fail_json
+        m_exec_command.return_value = (16,
+                                       ['ceph', 'osd', 'erasure-code-profile', 'rm', 'foo'],
+                                       '',
+                                       "Error EBUSY: bar pool(s) are using the erasure code profile 'foo'")
+
+        with pytest.raises(ca_test_common.AnsibleExitJson) as r:
+            ceph_ec_profile.run_module()
+
+        result = r.value.args[0]
+        assert not result['changed']
+        assert result['cmd'] == ['ceph', 'osd', 'erasure-code-profile', 'rm', 'foo']
+        assert not result['stdout']
+        assert result['stderr'] == "Error EBUSY: bar pool(s) are using the erasure code profile 'foo'"
+        assert result['rc'] == 16
+
     @patch('ansible.module_utils.basic.AnsibleModule.exit_json')
     def test_check_mode(self, m_exit_json):
         ca_test_common.set_module_args({
